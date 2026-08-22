@@ -62,14 +62,31 @@ all stock SCO 5.0.7 libraries. **No external runtime dependencies.**
 ### Syntax highlighting
 
 The release tarball includes 40+ syntax-highlighting files at
-`/usr/local/nano-2.9.8/share/nano/`. To enable them globally, drop a
-`/etc/nanorc` (or `~/.nanorc`) with:
+`/usr/local/nano-2.9.8/share/nano/`. To enable them, create `~/.nanorc`
+containing:
 
 ```
 include "/usr/local/nano-2.9.8/share/nano/*.nanorc"
 ```
 
 Now `nano foo.c` highlights C, `nano foo.py` highlights Python, etc.
+
+**Use `~/.nanorc`, not `/etc/nanorc`.** This binary's compiled-in system
+configuration directory is not `/etc`, so a file placed at `/etc/nanorc` is
+never read and nano gives no warning about it: you simply get no highlighting.
+Per-user `~/.nanorc` works normally.
+
+For a system-wide file without rebuilding, the path this binary actually looks
+at is `/nano/install/etc/nanorc`:
+
+```
+mkdir -p /nano/install/etc
+echo 'include "/usr/local/nano-2.9.8/share/nano/*.nanorc"' > /nano/install/etc/nanorc
+```
+
+Note that nano 2.9.8 has no `--rcfile` option, so there is no way to point it at
+an arbitrary file on the command line. `--ignorercfiles` is available if you
+want to skip the rc files entirely.
 
 ### 256-color terminal support
 
