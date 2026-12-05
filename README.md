@@ -46,8 +46,8 @@ text — these are non-issues.
 The release tarball is ~230 KB. Fetch and extract on the SCO box:
 
 ```sh
-# On the SCO box (assumes curl-with-TLS is on PATH — see curl-sco):
-curl -LO https://github.com/tachytelic/Nano-2.9.8-for-SCO-OpenServer-5/releases/download/v1.0.0/nano-2.9.8-sco.tar.gz
+# On the SCO box (needs curl 7.88.1 installed — see curl-sco):
+/usr/local/bin/curl -LO https://github.com/tachytelic/Nano-2.9.8-for-SCO-OpenServer-5/releases/download/v1.0.0/nano-2.9.8-sco.tar.gz
 gtar xzf nano-2.9.8-sco.tar.gz
 # or with stock tools: gunzip -c nano-2.9.8-sco.tar.gz | /usr/bin/tar xf -
 mv install /usr/local/nano-2.9.8
@@ -212,7 +212,7 @@ The build script in this repo is released under the MIT license — see
 
 - [curl-7.88.1 for SCO](https://github.com/tachytelic/curl-7.88.1-for-SCO-OpenServer-5)
   — the natural first install on a fresh SCO box.
-- [GNU bash 3.2.57 for SCO](https://github.com/tachytelic/Bash-3.2.57-for-SCO-OpenServer-5),
+- [GNU bash 5.2 for SCO](https://github.com/tachytelic/Bash-5.2-for-SCO-OpenServer-5),
   [GNU tar 1.34 for SCO](https://github.com/tachytelic/Tar-1.34-for-SCO-OpenServer-5)
   — sibling builds.
 - [More SCO OpenServer 5 binaries](https://scoexpert.com/guides/sco-openserver-5-binaries/)
