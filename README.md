@@ -43,11 +43,49 @@ text — these are non-issues.
 > After that, every release on scoexpert/* (including this one) fetches
 > over HTTPS from GitHub.
 
+### As a native package
+
+`nano-2.9.8-vols.tar.gz` on the
+[releases page](https://github.com/scoexpert/Nano-2.9.8-for-SCO-OpenServer-5/releases)
+is a **VOLs distribution**, the format OpenServer's own `custom`(ADM) and
+Software Manager install.
+
+Unpack it and copy the `VOL.000.*` files to the box, into any directory, then:
+
+```sh
+/etc/custom -i -z /tmp/nano-vols -p Scoexpert:NANO
+nano -V
+```
+
+It installs to `/opt/K/Scoexpert/NANO/2.9.8/` and exports `nano` and `rnano`
+to `/usr/local/bin`, which is on the stock `PATH`, with their manual pages.
+OpenServer ships no editor of this kind, so nothing is shadowed.
+
+The 44 syntax files, the HTML manual and the info manual stay under the
+component root. For syntax highlighting with this install, `~/.nanorc` reads:
+
+```
+include "/opt/K/Scoexpert/NANO/2.9.8/share/nano/*.nanorc"
+```
+
+Because it is registered software, you also get:
+
+```sh
+/etc/custom -p Scoexpert:NANO -l          # every file it owns
+/etc/custom -p Scoexpert:NANO -v strict   # verify mode, owner, size, checksum
+/etc/custom -p Scoexpert:NANO -r          # remove it, symlinks included
+```
+
+`custom` lives at `/etc/custom` and is not on the default `PATH` in a
+non-login shell, so use the full path in scripts.
+
+### By hand
+
 The release tarball is ~230 KB. Fetch and extract on the SCO box:
 
 ```sh
 # On the SCO box (needs curl 7.88.1 installed — see curl-sco):
-/usr/local/bin/curl -LO https://github.com/scoexpert/Nano-2.9.8-for-SCO-OpenServer-5/releases/download/v1.0.0/nano-2.9.8-sco.tar.gz
+/usr/local/bin/curl -LO https://github.com/scoexpert/Nano-2.9.8-for-SCO-OpenServer-5/releases/download/v1.1.0/nano-2.9.8-sco.tar.gz
 gtar xzf nano-2.9.8-sco.tar.gz
 # or with stock tools: gunzip -c nano-2.9.8-sco.tar.gz | /usr/bin/tar xf -
 mv install /usr/local/nano-2.9.8
@@ -107,7 +145,8 @@ Then in any login session connecting to SCO from a 256-colour-capable
 terminal emulator (PuTTY, modern xterm, iTerm2, gnome-terminal, …):
 
 ```sh
-export TERM=xterm-256color
+TERM=xterm-256color
+export TERM
 ```
 
 **PuTTY users — there are two extra toggles to flip on the client side.**
@@ -191,7 +230,8 @@ extras/
   xterm-256color-sco.src     terminfo source: 256-colour xterm,
                              adjusted for SCO's 16-bit terminfo
                              number storage. `tic` it once on SCO
-                             and `export TERM=xterm-256color`.
+                             and `TERM=xterm-256color
+export TERM`.
 LICENSE                      MIT (covers build script only)
 README.md                    This file
 ```
