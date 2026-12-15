@@ -38,16 +38,16 @@ text — these are non-issues.
 
 ## Install
 
-> **Fresh SCO box?** Install [curl with TLS](https://github.com/tachytelic/curl-7.88.1-for-SCO-OpenServer-5)
+> **Fresh SCO box?** Install [curl with TLS](https://github.com/scoexpert/curl-7.88.1-for-SCO-OpenServer-5)
 > first — that's the only file that needs to be transferred via `scp`.
-> After that, every release on tachytelic/* (including this one) fetches
+> After that, every release on scoexpert/* (including this one) fetches
 > over HTTPS from GitHub.
 
 The release tarball is ~230 KB. Fetch and extract on the SCO box:
 
 ```sh
 # On the SCO box (needs curl 7.88.1 installed — see curl-sco):
-/usr/local/bin/curl -LO https://github.com/tachytelic/Nano-2.9.8-for-SCO-OpenServer-5/releases/download/v1.0.0/nano-2.9.8-sco.tar.gz
+/usr/local/bin/curl -LO https://github.com/scoexpert/Nano-2.9.8-for-SCO-OpenServer-5/releases/download/v1.0.0/nano-2.9.8-sco.tar.gz
 gtar xzf nano-2.9.8-sco.tar.gz
 # or with stock tools: gunzip -c nano-2.9.8-sco.tar.gz | /usr/bin/tar xf -
 mv install /usr/local/nano-2.9.8
@@ -210,10 +210,10 @@ The build script in this repo is released under the MIT license — see
 
 ## See also
 
-- [curl-7.88.1 for SCO](https://github.com/tachytelic/curl-7.88.1-for-SCO-OpenServer-5)
+- [curl-7.88.1 for SCO](https://github.com/scoexpert/curl-7.88.1-for-SCO-OpenServer-5)
   — the natural first install on a fresh SCO box.
-- [GNU bash 5.2 for SCO](https://github.com/tachytelic/Bash-5.2-for-SCO-OpenServer-5),
-  [GNU tar 1.34 for SCO](https://github.com/tachytelic/Tar-1.34-for-SCO-OpenServer-5)
+- [GNU bash 5.2 for SCO](https://github.com/scoexpert/Bash-5.2-for-SCO-OpenServer-5),
+  [GNU tar 1.34 for SCO](https://github.com/scoexpert/Tar-1.34-for-SCO-OpenServer-5)
   — sibling builds.
 - [More SCO OpenServer 5 binaries](https://scoexpert.com/guides/sco-openserver-5-binaries/)
   — the hub.
